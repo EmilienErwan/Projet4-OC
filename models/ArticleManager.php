@@ -34,6 +34,43 @@ class ArticleManager extends AbstractEntityManager
         }
         return $articles;
     }
+    /**
+     * Récupère tous les articles trier par
+     * @return array : un tableau d'objets Article.
+     */
+    public function getAllArticlesOrderBy(?string $order) : array
+    {
+        $allowedOrders = ["title","date_creation","view","comment"];
+        if (!in_array($order, $allowedOrders,true)) {
+            $order = "title";
+        }
+        $articles = [];
+        $triArticles = [];
+        if ($order === "comment") {
+            $sql = "SELECT * FROM article";
+            $result = $this->db->query($sql);
+            while ($articlesATrier = $result->fetch()) {
+                $triArticles[] = ["id" => $articlesATrier['id'], "comment" => self::countComment($articlesATrier["id"])];
+            }
+            usort($triArticles, function($a,$b){return $b["comment"] <=> $a["comment"];});
+            foreach ($triArticles as $data) {
+                $articles[] = self::getArticleById($data["id"]);
+            }
+        }else{
+            if ($order === "view") {
+                $sql = "SELECT * FROM article ORDER BY $order DESC";
+            }else{
+                $sql = "SELECT * FROM article ORDER BY $order";
+            }
+            $result = $this->db->query($sql);
+
+            while ($article = $result->fetch()) {
+                $articles[] = new Article($article);
+            }
+        }
+        
+        return $articles;
+    }
     
     /**
      * Récupère un article par son id.

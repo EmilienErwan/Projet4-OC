@@ -66,7 +66,12 @@ try {
             
         case 'showStats':
             $adminController = new AdminController();
-            $adminController->showStats();
+            if(isset($_GET['order'])){
+                $order = $_GET['order'];
+            }else{
+                $order = "created_at";
+            }
+            $adminController->showStats( $order );
             break;
 
 

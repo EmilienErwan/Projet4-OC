@@ -355,12 +355,12 @@ a.info {
     align-items: center;
 }
 
-.articleLine1 .title {
+.articleLine1 .title, .view, .comment, .date_creation {
     font-weight: bold;
     min-width: 200px;
     width: 200px;
 }
-.articleLine2 .title {
+.articleLine2 .title, .view, .comment, .date_creation {
     font-weight: bold;
     min-width: 200px;
     width: 200px;
@@ -379,7 +379,7 @@ a.info {
 }
 .articleLine2 > div {
     padding: 20px;
-    border: 1px solid var(--commentColor);
+    border: 1px solid var(--backgroundColor);
 }
 
 /** 
