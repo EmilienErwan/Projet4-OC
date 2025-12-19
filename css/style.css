@@ -342,15 +342,12 @@ a.info {
 .articleLine1 {
     display: flex; 
 }
-.articleLine2 {
-    display: flex; 
+.articleLine1:nth-child(even) {
+    display: flex;
+    background-color: #9c3b3b; 
 }
 
 .articleLine1 div {
-    display: flex;
-    align-items: center;
-}
-.articleLine2 div {
     display: flex;
     align-items: center;
 }
@@ -360,24 +357,12 @@ a.info {
     min-width: 200px;
     width: 200px;
 }
-.articleLine2 .title, .view, .comment, .date_creation {
-    font-weight: bold;
-    min-width: 200px;
-    width: 200px;
-}
 
 .articleLine1 .content {
     flex-grow: 1;
 }
-.articleLine2 .content {
-    flex-grow: 1;
-}
 
 .articleLine1 > div {
-    padding: 20px;
-    border: 1px solid var(--backgroundColor);
-}
-.articleLine2 > div {
     padding: 20px;
     border: 1px solid var(--backgroundColor);
 }
