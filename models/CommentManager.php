@@ -65,5 +65,10 @@ class CommentManager extends AbstractEntityManager
         $result = $this->db->query($sql, ['id' => $comment->getId()]);
         return $result->rowCount() > 0;
     }
+    public function deleteCommentById(int $id) : void
+    {
+        $sql = "DELETE FROM comment WHERE id = ?";
+        $this->db->query($sql, [$id]);
+    }
 
 }

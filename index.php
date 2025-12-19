@@ -36,8 +36,25 @@ try {
             $commentController = new CommentController();
             $commentController->addComment();
             break;
-
-
+        
+        case 'showComments': 
+            $adminController = new AdminController();
+            if(isset($_GET['id'])){
+                $id = $_GET['id'];
+            }else{
+                $id = "created_at";
+            }
+            $adminController->showComments($id);
+            break;
+        case 'deleteComment':
+            $adminController = new AdminController();
+            if(isset($_GET['id'])){
+                $id = $_GET['id'];
+            }else{
+                $id = "created_at";
+            }
+            $adminController->deleteCommentById($id);
+            break;
         // Section admin & connexion. 
         case 'admin': 
             $adminController = new AdminController();

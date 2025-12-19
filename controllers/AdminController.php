@@ -109,6 +109,7 @@ class AdminController {
         $view = new View("Statistiques des articles");
         $view->render("adminMonitoring", ['article' => $article]);
     }
+    
     /**
      * Affichage du formulaire d'ajout d'un article.
      * @return void
@@ -188,5 +189,42 @@ class AdminController {
        
         // On redirige vers la page d'administration.
         Utils::redirect("admin");
+    }
+    public function deleteComment(Comment $comment) : void
+    {
+        $this->checkIfUserIsConnected();
+
+        // On supprime l'article.
+        $commentManager = new CommentManager();
+        $commentManager->deleteComment($comment);
+       
+        // On redirige vers la page d'administration.
+        Utils::redirect("admin");
+    }
+    public function deleteCommentById(int $id) : void
+    {
+        $this->checkIfUserIsConnected();
+
+        // On supprime l'article.
+        $commentManager = new CommentManager();
+        $articleId = $commentManager->getCommentById($id)->getIdArticle();
+        $commentManager->deleteCommentById($id);
+       
+        // On redirige vers la page d'administration.
+        Utils::redirect("showComments", ['id' => $articleId]);
+    }
+    /**
+     * Affichage des commentaires
+     * @return void 
+     */
+    public function showComments(?string $id) : void
+    {
+        $this->checkIfUserIsConnected();
+
+        $commentManager = new CommentManager();
+        $comments = $commentManager->getAllCommentsByArticleId($id);
+
+        $view = new View("Commentaires de l'article ".$id);
+        $view->render("gestionCommentaire", ['comments' => $comments]);
     }
 }

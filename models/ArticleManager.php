@@ -6,7 +6,7 @@
 class ArticleManager extends AbstractEntityManager 
 {
     public function addView(int $id){
-        $sql = "UPDATE article SET vues = vues + 1 WHERE id = ?";
+        $sql = "UPDATE article SET view = view + 1 WHERE id = ?";
         $this->db->query($sql, [$id]);
     }
     /**
