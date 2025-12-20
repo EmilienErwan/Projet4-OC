@@ -83,12 +83,14 @@ try {
             
         case 'showStats':
             $adminController = new AdminController();
-            if(isset($_GET['order'])){
+            if(isset($_GET['order']) && isset($_GET['dir'])){
                 $order = $_GET['order'];
+                $dir = $_GET['dir'];
             }else{
-                $order = "created_at";
+                $order = "title";
+                $dir = "asc";
             }
-            $adminController->showStats( $order );
+            $adminController->showStats( $order, $dir);
             break;
 
 

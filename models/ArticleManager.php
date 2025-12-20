@@ -5,6 +5,13 @@
  */
 class ArticleManager extends AbstractEntityManager 
 {
+    private bool $desc = true;
+    function toggle(): void{
+        $this->desc = !$this->desc;
+    }
+    function getDesc(): bool{
+        return $this->desc;
+    }
     public function addView(int $id){
         $sql = "UPDATE article SET view = view + 1 WHERE id = ?";
         $this->db->query($sql, [$id]);
@@ -38,37 +45,33 @@ class ArticleManager extends AbstractEntityManager
      * Récupère tous les articles trier par
      * @return array : un tableau d'objets Article.
      */
-    public function getAllArticlesOrderBy(?string $order) : array
+    public function getAllArticlesOrderBy(?string $order, string $dir) : array
     {
-        $allowedOrders = ["title","date_creation","view","comment"];
-        if (!in_array($order, $allowedOrders,true)) {
-            $order = "title";
+        if (!in_array($dir, ["asc","desc"])) {
+            $dir = "asc";
         }
         $articles = [];
         $triArticles = [];
         if ($order === "comment") {
-            $sql = "SELECT * FROM article";
+            $sql = "SELECT id FROM article";
             $result = $this->db->query($sql);
             while ($articlesATrier = $result->fetch()) {
                 $triArticles[] = ["id" => $articlesATrier['id'], "comment" => self::countComment($articlesATrier["id"])];
             }
-            usort($triArticles, function($a,$b){return $b["comment"] <=> $a["comment"];});
+            usort($triArticles, function($a,$b) use ($dir){
+                return $dir ==="asc" ? $a["comment"] <=> $b["comment"] : $b["comment"] <=> $a["comment"];
+            });
             foreach ($triArticles as $data) {
                 $articles[] = self::getArticleById($data["id"]);
             }
         }else{
-            if ($order === "view") {
-                $sql = "SELECT * FROM article ORDER BY $order DESC";
-            }else{
-                $sql = "SELECT * FROM article ORDER BY $order";
-            }
+            $sql = "SELECT * FROM article ORDER BY $order $dir";
             $result = $this->db->query($sql);
 
             while ($article = $result->fetch()) {
                 $articles[] = new Article($article);
             }
         }
-        
         return $articles;
     }
     

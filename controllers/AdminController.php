@@ -98,12 +98,12 @@ class AdminController {
      * Affichage des statistiques
      * @return void 
      */
-    public function showStats(?string $order) : void
+    public function showStats(?string $order,string $dir) : void
     {
         $this->checkIfUserIsConnected();
 
         $articleManager = new ArticleManager();
-        $article = $articleManager->getAllArticlesOrderBy($order);
+        $article = $articleManager->getAllArticlesOrderBy($order,$dir);
         
 
         $view = new View("Statistiques des articles");
